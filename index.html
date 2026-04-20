@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SDG Calendar</title>
+  <style>
+    body { text-align: center; font-family: Arial; }
+    #calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 50px);
+      gap: 10px;
+      justify-content: center;
+    }
+    .day {
+      width: 50px;
+      height: 50px;
+      background: lightgray;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>SDG Calendar 🌍</h1>
+<div id="calendar"></div>
+
+<script>
+const calendar = document.getElementById("calendar");
+
+// მნიშვნელოვანი დღეები
+const specialDays = {
+  5: "Environment Day 🌱",
+  7: "Health Day ❤️",
+  22: "Water Day 💧"
+};
+
+for (let i = 1; i <= 30; i++) {
+  const day = document.createElement("div");
+  day.classList.add("day");
+  day.textContent = i;
+
+  if (specialDays[i]) {
+    day.style.background = "lightgreen";
+  }
+
+  day.onclick = () => {
+    if (specialDays[i]) {
+      alert(specialDays[i]);
+    } else {
+      alert("No SDG event");
+    }
+  };
+
+  calendar.appendChild(day);
+}
+</script>
+
+</body>
+</html>
